@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Otto Control</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== TOP BAR ===== -->
+<header class="topbar">
+  <button class="icon-btn" id="btnBack" aria-label="Back">&#10094;</button>
+  <h1>OTTO CONTROL</h1>
+  <button class="icon-btn" id="btnMenu" aria-label="Menu">&#9776;</button>
+</header>
+
+<!-- ===== STATUS PILLS ===== -->
+<div class="statusbar">
+  <div class="pill"><span class="dot" id="connDot"></span><span id="connText">Connecting...</span></div>
+  <div class="pill">Mode: <span class="v" id="modeVal">--</span></div>
+  <div class="pill">RSSI: <span class="v" id="rssiVal">--</span></div>
+</div>
+
+<!-- ===== HERO: circular D-pad + quick action tiles ===== -->
+<section class="hero">
+  <div class="dpad" id="dpad">
+    <div class="dpad-ring"></div>
+    <div class="dpad-zone zone-up"    data-dir="forward">&#9650;</div>
+    <div class="dpad-zone zone-down"  data-dir="backward">&#9660;</div>
+    <div class="dpad-zone zone-left"  data-dir="left">&#9664;</div>
+    <div class="dpad-zone zone-right" data-dir="right">&#9654;</div>
+    <div class="dpad-center" id="dpadCenter">
+      <span id="dpadLabel">STOP</span>
+    </div>
+  </div>
+
+  <div class="tile-grid">
+    <button class="tile" data-preset="waveLeft">
+      <span class="tile-icon">&#129470;</span><span>Left&nbsp;Hand</span>
+    </button>
+    <button class="tile" data-preset="wave" id="tileRightHand">
+      <span class="tile-icon">&#129470;</span><span>Right&nbsp;Hand</span>
+    </button>
+    <button class="tile" id="tileDance">
+      <span class="tile-icon">&#127925;</span><span>Dance</span>
+    </button>
+    <button class="tile" id="tileFace" data-tab="face">
+      <span class="tile-icon">&#128064;</span><span>Face</span>
+    </button>
+  </div>
+</section>
+
+<!-- ===== MODE SWITCH ===== -->
+<section class="card mode-card">
+  <h2>Operating Mode</h2>
+  <div class="switch-row">
+    <button class="switch-btn active" id="btnWheelMode" data-mode="wheel">&#128664; Wheel Mode</button>
+    <button class="switch-btn" id="btnWalkMode" data-mode="walk">&#128694; Walk Mode</button>
+  </div>
+  <div class="switch-row" style="margin-top:10px;">
+    <button class="switch-btn" id="btnHome">&#127968; Home Position</button>
+    <button class="switch-btn" id="btnReset">&#8635; Reset</button>
+  </div>
+</section>
+
+<!-- ===== FEATURE TOGGLES ===== -->
+<section class="card">
+  <h2>Smart Features</h2>
+  <div class="toggle-row">
+    <span>Obstacle Avoidance</span>
+    <label class="switch">
+      <input type="checkbox" id="toggleObstacle">
+      <span class="slider-toggle"></span>
+    </label>
+  </div>
+  <div class="toggle-row">
+    <span>Distance Reading</span>
+    <span class="v" id="distanceVal">-- cm</span>
+  </div>
+</section>
+
+<!-- ===== TAB BAR ===== -->
+<nav class="tabbar">
+  <button class="tab active" data-tab="control">Control</button>
+  <button class="tab" data-tab="servos">Servos</button>
+  <button class="tab" data-tab="face">Face</button>
+  <button class="tab" data-tab="diag">Diagnostics</button>
+  <button class="tab" data-tab="firmware">OTA</button>
+</nav>
+
+<!-- ===== TAB: SERVOS ===== -->
+<section class="card tab-panel" id="panel-servos" hidden>
+  <h2>Servo Control</h2>
+  <div id="servoContainer"></div>
+  <div class="btn-grid">
+    <button class="wide" id="btnCenter">Center All</button>
+  </div>
+</section>
+
+<!-- ===== TAB: FACE ===== -->
+<section class="card tab-panel" id="panel-face" hidden>
+  <h2>OLED Expressions</h2>
+  <div class="btn-grid" id="faceButtons">
+    <button data-expr="happy">Happy</button>
+    <button data-expr="sad">Sad</button>
+    <button data-expr="angry">Angry</button>
+    <button data-expr="thinking">Thinking</button>
+    <button data-expr="sleep">Sleep</button>
+    <button data-expr="surprised">Surprised</button>
+    <button data-expr="love">Love</button>
+    <button data-expr="blink">Blink</button>
+    <button data-expr="batteryLow">Battery Low</button>
+    <button data-expr="charging">Charging</button>
+    <button class="wide" data-expr="clear">Clear Display</button>
+  </div>
+</section>
+
+<!-- ===== TAB: DIAGNOSTICS ===== -->
+<section class="card tab-panel" id="panel-diag" hidden>
+  <h2>Diagnostics</h2>
+  <div class="diag-list">
+    <div class="diag-row"><span>Free Heap</span><span class="v" id="diagHeap">--</span></div>
+    <div class="diag-row"><span>WiFi RSSI</span><span class="v" id="diagRssi">--</span></div>
+    <div class="diag-row"><span>IP Address</span><span class="v" id="diagIp">--</span></div>
+    <div class="diag-row"><span>Uptime</span><span class="v" id="diagUptime">--</span></div>
+    <div class="diag-row"><span>Servo Status</span><span class="v" id="diagServos">--</span></div>
+    <div class="diag-row"><span>Mode</span><span class="v" id="diagMode">--</span></div>
+    <div class="diag-row"><span>Obstacle Avoid</span><span class="v" id="diagObstacle">--</span></div>
+    <div class="diag-row"><span>Dance Mode</span><span class="v" id="diagDance">--</span></div>
+  </div>
+</section>
+
+<!-- ===== TAB: FIRMWARE (OTA) ===== -->
+<section class="card tab-panel" id="panel-firmware" hidden>
+  <h2>Firmware Update (OTA)</h2>
+  <p class="hint">Select a compiled .bin (PlatformIO: .pio/build/&lt;env&gt;/firmware.bin) and upload it over WiFi. The robot restarts automatically once the update finishes.</p>
+  <input type="file" id="otaFile" accept=".bin">
+  <button class="wide" id="btnOtaUpload">Upload Firmware</button>
+  <div class="ota-progress-track"><div class="ota-progress-fill" id="otaProgressFill"></div></div>
+  <div class="diag-row"><span>Status</span><span class="v" id="otaStatus">Idle</span></div>
+</section>
+
+<footer>OTTO FIRMWARE V2.0 &middot; ESP32-S3 SUPER MINI</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
